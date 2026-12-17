@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cookmingle.com</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script id="maria-links" type="application/json">{"high-protein-chicken-parm-cottage-cheese-bowl":"https://cookmingle.com/high-protein-chicken-parm-cottage-cheese-bowl/","pizza-burritos-oven-baked-or-air-fried":"https://cookmingle.com/pizza-burritos-oven-baked-or-air-fried/","cheddar-vidalia-onion-pie":"https://cookmingle.com/cheddar-vidalia-onion-pie/","garlic-marry-me-butter-beans":"https://cookmingle.com/garlic-marry-me-butter-beans/","classic-marry-me-tofu":"https://cookmingle.com/classic-marry-me-tofu/"}</script>
+<script>
+(function () {
+  var links = JSON.parse(document.getElementById("maria-links").textContent);
+  var parts = location.search.replace(/^\?/, "").split("&");
+  var slug = "";
+  try { slug = decodeURIComponent(parts.shift() || ""); } catch (e) {}
+  slug = slug.toLowerCase().replace(/\/+$/, "");
+  var to = links[slug];
+  if (!to) { document.title = "Page not found"; document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; }); return; }
+  var extra = parts.filter(Boolean).join("&");
+  if (extra) {
+    var h = to.indexOf("#"), hash = h < 0 ? "" : to.slice(h), u = h < 0 ? to : to.slice(0, h);
+    to = u + (u.indexOf("?") < 0 ? "?" : "&") + extra + hash;
+  }
+  location.replace(to);
+})();
+</script>
+</head>
+<body>
+</body>
+</html>
